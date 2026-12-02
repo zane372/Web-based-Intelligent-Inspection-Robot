@@ -10,7 +10,7 @@ RUN npm run build
 # 注：gcc 必须保持 12.x，与运行时 debian:bookworm-slim 的 libstdc++6（GCC 12，
 # GLIBCXX_3.4.30）ABI 匹配。升级到 gcc:15 会使二进制引用 GLIBCXX_3.4.33 符号，
 # 运行时崩溃（container-smoke 健康检查失败）。Dependabot 勿升此镜像。
-FROM gcc:12-bookworm@sha256:3d3af69c72edf0652bb3a829965142e81891899c7827d849bc3c0dbb9edd216a AS cpp-build
+FROM gcc:12-bookworm@sha256:3d8481d1f6831bdc43e7973c00b6af00298ec2de392f10ae879e652f185e956f AS cpp-build
 WORKDIR /src
 RUN apt-get update \
     && apt-get install -y --no-install-recommends cmake ninja-build git ca-certificates libboost-system-dev libasio-dev \
