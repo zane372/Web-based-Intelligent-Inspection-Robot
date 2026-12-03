@@ -21,7 +21,7 @@ RUN cmake -S backend -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     && ctest --test-dir build --output-on-failure
 
 # 阶段三：精简运行时
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS runtime
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl ca-certificates libstdc++6 libboost-system1.74.0 \
     && rm -rf /var/lib/apt/lists/* \
